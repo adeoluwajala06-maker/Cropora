@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#121212">
+  <title>Cropora - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="logo">
+        <div class="logo-icon">🌿</div>
+        <span>Cropora</span>
+      </div>
+      <div class="nav-actions">
+        <select class="lang-selector" id="lang-select" onchange="app.changeLang(this.value)">
+          <option value="en">🇬🇧 EN</option>
+          <option value="yo">🇳🇬 YO</option>
+          <option value="ha">🇳🇬 HA</option>
+          <option value="ig">🇳🇬 IG</option>
+          <option value="pg">🇳🇬 PG</option>
+        </select>
+        <button class="icon-btn" onclick="app.toggleProfile()">👤</button>
+      </div>
+    </nav>
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo">
+          <div class="logo-icon">🌿</div>
+          <span>Cropora</span>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="sidebar-nav-item active" onclick="app.showSection('home')">
+          <span class="sidebar-nav-icon">🏠</span> Home
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('diagnose')">
+          <span class="sidebar-nav-icon">📷</span> Diagnose
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('recommend')">
+          <span class="sidebar-nav-icon">🤖</span> AI Recommend
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('calendar')">
+          <span class="sidebar-nav-icon">📅</span> Calendar
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('weather')">
+          <span class="sidebar-nav-icon">🌤️</span> Weather
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('soil')">
+          <span class="sidebar-nav-icon">🌍</span> Soil Health
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('yield')">
+          <span class="sidebar-nav-icon">📊</span> Yield Est.
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('sms')">
+          <span class="sidebar-nav-icon">📱</span> SMS/USSD
+        </a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+      <!-- HOME SECTION -->
+      <div id="section-home">
+        <!-- Weather Widget -->
+        <div class="weather-widget" id="weather-widget">
+          <div class="weather-main">
+            <div>
+              <div class="weather-location" id="weather-location">📍 Abuja, Nigeria</div>
+              <div class="weather-condition" id="weather-condition">Partly Cloudy</div>
+            </div>
+            <div class="weather-temp" id="weather-temp">28°</div>
+          </div>
+          <div class="weather-forecast" id="weather-forecast">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Alerts -->
+        <div id="alerts-container"></div>
+
+        <!-- Feature Cards -->
+        <div class="dashboard-grid">
+          <div class="feature-card" onclick="app.showSection('diagnose')">
+            <div class="card-icon green">📷</div>
+            <div class="feature-card-content">
+              <div class="feature-card-title" data-i18n="dashboard.health_check_title">Health Check</div>
+              <div class="feature-card-desc" data-i18n="dashboard.health_check_desc">Receive instant identifications and treatment suggestions</div>
+            </div>
+          </div>
+
+          <div class="feature-card" onclick="app.showSection('recommend')">
+            <div class="card-icon blue">🤖</div>
+            <div class="feature-card-content">
+              <div class="feature-card-title">AI Crop Advisor</div>
+              <div class="feature-card-desc">Get personalized crop recommendations for your farm</div>
+            </div>
+          </div>
+
+          <div class="feature-card" onclick="app.showSection('calendar')">
+            <div class="card-icon yellow">📅</div>
+            <div class="feature-card-content">
+              <div class="feature-card-title">Planting Calendar</div>
+              <div class="feature-card-desc">Know the best time to plant each crop in your region</div>
+            </div>
+          </div>
+
+          <div class="feature-card" onclick="app.showSection('weather')">
+            <div class="card-icon blue">🌤️</div>
+            <div class="feature-card-content">
+              <div class="feature-card-title">Weather Alerts</div>
+              <div class="feature-card-desc">Get early warnings for rainfall, dry spells & extremes</div>
+            </div>
+          </div>
+
+          <div class="feature-card" onclick="app.showSection('soil')">
+            <div class="card-icon green">🌍</div>
+            <div class="feature-card-content">
+              <div class="feature-card-title">Soil Health</div>
+              <div class="feature-card-desc">Affordable soil improvement tips for better yields</div>
+            </div>
+          </div>
+
+          <div class="feature-card" onclick="app.showSection('yield')">
+            <div class="card-icon yellow">📊</div>
+            <div class="feature-card-content">
+              <div class="feature-card-title">Yield Estimator</div>
+              <div class="feature-card-desc">Predict your harvest based on farm data</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- No Crops / Add Crops -->
+        <div class="card" style="text-align: center; padding: 32px;">
+          <div style="font-size: 3rem; margin-bottom: 16px;">🌱</div>
+          <h3 style="margin-bottom: 8px;" data-i18n="dashboard.no_plants_title">No Crops Yet</h3>
+          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 24px;" data-i18n="dashboard.no_plants_desc">Add crops to activate alerts, forecasts, reminders, and more</p>
+          <button class="btn btn-primary" onclick="app.showAddCropModal()">+ Add Your First Crop</button>
+        </div>
+
+        <!-- Chat Starters -->
+        <h3 class="section-title">Chat Starters</h3>
+        <div class="chat-starters">
+          <div class="chat-starter-card" onclick="app.askAI('What grows best in my area?')">
+            <div class="chat-starter-icon">🌡️</div>
+            <div class="chat-starter-text">Check what grows best here</div>
+          </div>
+          <div class="chat-starter-card" onclick="app.askAI('When should I plant maize?')">
+            <div class="chat-starter-icon">📅</div>
+            <div class="chat-starter-text">Best planting time</div>
+          </div>
+          <div class="chat-starter-card" onclick="app.askAI('How do I improve my soil?')">
+            <div class="chat-starter-icon">🌍</div>
+            <div class="chat-starter-text">Soil improvement tips</div>
+          </div>
+          <div class="chat-starter-card" onclick="app.askAI('What pests should I watch for?')">
+            <div class="chat-starter-icon">🐛</div>
+            <div class="chat-starter-text">Pest warnings</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIAGNOSE SECTION -->
+      <div id="section-diagnose" class="hidden">
+        <div style="text-align: center; padding: 40px 0;">
+          <div style="font-size: 4rem; margin-bottom: 16px;">📷</div>
+          <h2 style="margin-bottom: 8px;">Crop Health Diagnosis</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 24px;">Take a photo of your crop to identify diseases and get treatment advice</p>
+          <div class="upload-zone" onclick="document.getElementById('diagnose-file').click()">
+            <div class="upload-zone-icon">📤</div>
+            <div style="font-weight: 600; margin-bottom: 4px;">Tap to upload photo</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">JPG, PNG up to 10MB</div>
+          </div>
+          <input type="file" id="diagnose-file" class="hidden" accept="image/*" onchange="app.handleDiagnosePhoto(this)">
+        </div>
+        <div id="diagnose-result"></div>
+      </div>
+
+      <!-- RECOMMEND SECTION -->
+      <div id="section-recommend" class="hidden">
+        <h2 style="margin-bottom: 16px;">🤖 AI Crop Recommendations</h2>
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="form-group">
+            <label class="form-label">Your Region</label>
+            <select class="form-select" id="rec-region">
+              <option value="north">Northern Nigeria</option>
+              <option value="south">Southern Nigeria</option>
+              <option value="central" selected>Central Nigeria</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current Season</label>
+            <select class="form-select" id="rec-season">
+              <option value="rainy" selected>Rainy Season</option>
+              <option value="dry">Dry Season</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="app.getRecommendations()">Get Recommendations</button>
+        </div>
+        <div id="recommendations-list"></div>
+      </div>
+
+      <!-- CALENDAR SECTION -->
+      <div id="section-calendar" class="hidden">
+        <h2 style="margin-bottom: 16px;">📅 Smart Planting Calendar</h2>
+        <div id="planting-calendar"></div>
+      </div>
+
+      <!-- WEATHER SECTION -->
+      <div id="section-weather" class="hidden">
+        <h2 style="margin-bottom: 16px;">🌤️ Weather & Alerts</h2>
+        <div id="weather-detail"></div>
+      </div>
+
+      <!-- SOIL SECTION -->
+      <div id="section-soil" class="hidden">
+        <h2 style="margin-bottom: 16px;">🌍 Soil Health Advisory</h2>
+        <div id="soil-advisory"></div>
+      </div>
+
+      <!-- YIELD SECTION -->
+      <div id="section-yield" class="hidden">
+        <h2 style="margin-bottom: 16px;">📊 Yield Estimator</h2>
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="form-group">
+            <label class="form-label">Crop Type</label>
+            <select class="form-select" id="yield-crop">
+              <option value="maize">Maize</option>
+              <option value="rice">Rice</option>
+              <option value="cassava">Cassava</option>
+              <option value="yam">Yam</option>
+              <option value="sorghum">Sorghum</option>
+              <option value="tomato">Tomato</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Farm Size (hectares)</label>
+            <input type="number" step="0.1" class="form-input" id="yield-size" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Soil Quality</label>
+            <select class="form-select" id="yield-soil">
+              <option value="poor">Poor</option>
+              <option value="average" selected>Average</option>
+              <option value="good">Good</option>
+              <option value="excellent">Excellent</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="app.calculateYield()">Calculate Yield</button>
+        </div>
+        <div id="yield-result"></div>
+      </div>
+
+      <!-- SMS SECTION -->
+      <div id="section-sms" class="hidden">
+        <h2 style="margin-bottom: 16px;">📱 Feature Phone Access</h2>
+        <div class="card" style="margin-bottom: 16px;">
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">No smartphone? Access Cropora via SMS or USSD:</p>
+          <div style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+            <div style="font-weight: 600; margin-bottom: 4px;">📲 USSD Code</div>
+            <div style="font-size: 1.25rem; color: var(--accent-green); font-weight: 700;">*347*CROPORA#</div>
+          </div>
+          <div style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;">
+            <div style="font-weight: 600; margin-bottom: 4px;">💬 SMS Shortcode</div>
+            <div style="font-size: 1.25rem; color: var(--accent-green); font-weight: 700;">Text "HELP" to 24467</div>
+          </div>
+        </div>
+        <a href="/sms" class="btn btn-outline btn-block" style="text-align: center;">Try SMS Simulator →</a>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <a href="#" class="bottom-nav-item active" onclick="app.showSection('home')">
+        <span class="bottom-nav-icon">💬</span>
+        <span>Chat</span>
+      </a>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('calendar')">
+        <span class="bottom-nav-icon">📅</span>
+        <span>Reminders</span>
+      </a>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('diagnose')">
+        <span class="bottom-nav-icon">📷</span>
+        <span>Diagnose</span>
+      </a>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('recommend')">
+        <span class="bottom-nav-icon">🤖</span>
+        <span>Consult</span>
+      </a>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('weather')">
+        <span class="bottom-nav-icon">🔔</span>
+        <span>Notifs</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Add Crop Modal -->
+  <div class="modal-overlay hidden" id="add-crop-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Crop</h3>
+        <button class="modal-close" onclick="app.closeModal()">×</button>
+      </div>
+      <form onsubmit="app.handleAddCrop(event)">
+        <div class="form-group">
+          <label class="form-label">Crop Type</label>
+          <select class="form-select" name="crop_type" required>
+            <option value="maize">Maize</option>
+            <option value="rice">Rice</option>
+            <option value="cassava">Cassava</option>
+            <option value="yam">Yam</option>
+            <option value="sorghum">Sorghum</option>
+            <option value="cowpea">Cowpea</option>
+            <option value="groundnut">Groundnut</option>
+            <option value="soybean">Soybean</option>
+            <option value="tomato">Tomato</option>
+            <option value="pepper">Pepper</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Planting Date</label>
+          <input type="date" class="form-input" name="planting_date" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Farm Size for this crop (ha)</label>
+          <input type="number" step="0.1" class="form-input" name="farm_size" value="1">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Add Crop</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-overlay hidden" id="profile-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">My Profile</h3>
+        <button class="modal-close" onclick="app.closeModal()">×</button>
+      </div>
+      <div id="profile-content"></div>
+    </div>
+  </div>
+
+  <script src="/js/lang.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

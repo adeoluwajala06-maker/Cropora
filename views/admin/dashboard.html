@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cropora Admin - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .admin-mobile-nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 16px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--bg-tertiary);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .admin-mobile-nav button {
+      background: var(--bg-tertiary);
+      border: none;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .admin-mobile-nav button.active {
+      background: var(--accent-green);
+      color: #000;
+    }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    @media (min-width: 1024px) {
+      .admin-mobile-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div style="margin-bottom: 32px;">
+        <div class="logo">
+          <div class="logo-icon">🌿</div>
+          <span>Cropora</span>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Admin Panel</div>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li><a href="#" class="sidebar-nav-item active" onclick="showAdminSection('overview')">
+          <span class="sidebar-nav-icon">📊</span> Overview
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="showAdminSection('content')">
+          <span class="sidebar-nav-icon">📝</span> Content Editor
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="showAdminSection('media')">
+          <span class="sidebar-nav-icon">🖼️</span> Media Library
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="showAdminSection('users')">
+          <span class="sidebar-nav-icon">👥</span> Farmers
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="showAdminSection('notifications')">
+          <span class="sidebar-nav-icon">📨</span> Notifications
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="showAdminSection('settings')">
+          <span class="sidebar-nav-icon">⚙️</span> Settings
+        </a></li>
+        <li style="margin-top: auto;"><a href="#" class="sidebar-nav-item" onclick="logout()">
+          <span class="sidebar-nav-icon">🚪</span> Logout
+        </a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Admin Area -->
+    <main class="admin-main">
+      <!-- Mobile Nav -->
+      <div class="admin-mobile-nav">
+        <button class="active" onclick="showAdminSection('overview')">Overview</button>
+        <button onclick="showAdminSection('content')">Content</button>
+        <button onclick="showAdminSection('media')">Media</button>
+        <button onclick="showAdminSection('users')">Farmers</button>
+        <button onclick="showAdminSection('notifications')">SMS</button>
+      </div>
+
+      <div class="admin-header">
+        <h1 class="admin-title" id="admin-page-title">Dashboard Overview</h1>
+        <button class="btn btn-sm btn-outline" onclick="logout()">Logout</button>
+      </div>
+
+      <!-- OVERVIEW SECTION -->
+      <div id="admin-overview" class="admin-section active">
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-farmers">0</div>
+            <div class="stat-label">Registered Farmers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-farms">0</div>
+            <div class="stat-label">Active Farms</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-pending">0</div>
+            <div class="stat-label">Pending Notifications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-recs">0</div>
+            <div class="stat-label">AI Recommendations</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent Activity</div>
+          </div>
+          <div id="recent-activity">
+            <p style="color: var(--text-secondary); font-size: 0.875rem;">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT EDITOR SECTION -->
+      <div id="admin-content" class="admin-section">
+        <div class="card" style="margin-bottom: 24px;">
+          <h3 style="margin-bottom: 16px;">📝 Edit Website Content</h3>
+          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 16px;">
+            Edit text for all sections in all supported languages. Changes are saved instantly.
+          </p>
+          <div class="editor-tabs" id="content-tabs">
+            <button class="editor-tab active" onclick="filterContent('all')">All Sections</button>
+            <button class="editor-tab" onclick="filterContent('hero')">Hero</button>
+            <button class="editor-tab" onclick="filterContent('onboarding')">Onboarding</button>
+            <button class="editor-tab" onclick="filterContent('dashboard')">Dashboard</button>
+          </div>
+          <div id="content-editor-list"></div>
+        </div>
+      </div>
+
+      <!-- MEDIA LIBRARY SECTION -->
+      <div id="admin-media" class="admin-section">
+        <div class="card" style="margin-bottom: 24px;">
+          <h3 style="margin-bottom: 16px;">🖼️ Media Library</h3>
+          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 16px;">
+            Upload images for use across the website. Supported: JPG, PNG, GIF, WebP.
+          </p>
+
+          <div class="upload-zone" onclick="document.getElementById('media-upload').click()">
+            <div class="upload-zone-icon">📤</div>
+            <div style="font-weight: 600;">Click to upload media</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">or drag and drop files here</div>
+          </div>
+          <input type="file" id="media-upload" class="hidden" accept="image/*" multiple onchange="handleMediaUpload(this)">
+
+          <div style="margin-bottom: 16px;">
+            <label class="form-label">Filter by Section</label>
+            <select class="form-select" id="media-filter" onchange="loadMedia()">
+              <option value="">All Media</option>
+              <option value="hero">Hero</option>
+              <option value="onboarding">Onboarding</option>
+              <option value="dashboard">Dashboard</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+
+          <div class="media-grid" id="media-grid"></div>
+        </div>
+      </div>
+
+      <!-- USERS SECTION -->
+      <div id="admin-users" class="admin-section">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">👥 Registered Farmers</div>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="data-table" id="users-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>State</th>
+                  <th>LGA</th>
+                  <th>Language</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS SECTION -->
+      <div id="admin-notifications" class="admin-section">
+        <div class="card" style="margin-bottom: 24px;">
+          <h3 style="margin-bottom: 16px;">📨 Send Bulk SMS</h3>
+          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 16px;">
+            Send weather alerts, planting reminders, or custom messages to farmers via SMS.
+          </p>
+
+          <form onsubmit="sendBulkSMS(event)">
+            <div class="form-group">
+              <label class="form-label">Filter by State (optional)</label>
+              <select class="form-select" id="bulk-state">
+                <option value="">All States</option>
+                <option value="Kano">Kano</option>
+                <option value="Lagos">Lagos</option>
+                <option value="Kaduna">Kaduna</option>
+                <option value="Oyo">Oyo</option>
+                <option value="Rivers">Rivers</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" id="bulk-message" rows="4" placeholder="Enter your SMS message here..." required></textarea>
+              <div style="text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+                <span id="sms-char-count">0</span>/160 characters
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send to All Farmers</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent Notifications</div>
+          </div>
+          <div id="notifications-list"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS SECTION -->
+      <div id="admin-settings" class="admin-section">
+        <div class="card">
+          <h3 style="margin-bottom: 16px;">⚙️ API Integrations</h3>
+          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 24px;">
+            Configure third-party API keys for real-time data. Update your .env file with these values.
+          </p>
+
+          <div class="editor-field">
+            <div class="editor-field-label">Weather API (OpenWeatherMap)</div>
+            <input type="text" class="form-input" value="WEATHER_API_KEY=your_key_here" readonly onclick="this.select()">
+          </div>
+
+          <div class="editor-field">
+            <div class="editor-field-label">Twilio SMS</div>
+            <input type="text" class="form-input" value="TWILIO_ACCOUNT_SID=your_sid_here" readonly onclick="this.select()">
+          </div>
+
+          <div class="editor-field">
+            <div class="editor-field-label">Daily Digest Cron</div>
+            <div style="background: var(--bg-tertiary); padding: 12px; border-radius: 8px; font-family: monospace; font-size: 0.875rem;">
+              Runs daily at 6:00 AM WAT<br>
+              Schedule: 0 6 * * *
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

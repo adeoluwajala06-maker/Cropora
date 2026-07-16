@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#121212">
+  <title>Cropora - AI Crop Advisory</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+  <div id="app">
+    <!-- Screen 1: Welcome -->
+    <div id="welcome-screen" class="welcome-screen">
+      <div class="welcome-content">
+        <div class="welcome-satellite">🛰️</div>
+        <h1 class="welcome-title" data-i18n="hero.title">Welcome to Cropora</h1>
+        <p class="welcome-subtitle" data-i18n="hero.subtitle">Your AI-powered agronomy assistant</p>
+        <div class="welcome-actions">
+          <button class="btn btn-primary btn-block" onclick="app.showOnboarding()">
+            <span>GET STARTED</span>
+            <span>→</span>
+          </button>
+          <div style="margin-top: 16px; text-align: center;">
+            <span style="color: var(--text-secondary); font-size: 0.875rem;">Have an account?</span>
+            <a href="/dashboard" style="color: var(--accent-green); text-decoration: none; font-weight: 600;">Login</a>
+          </div>
+        </div>
+      </div>
+      <div class="welcome-illustration" style="font-size: 4rem;">
+        🌱📱🍅
+      </div>
+
+      <div style="position: absolute; top: 20px; right: 20px;">
+        <select class="lang-selector" id="lang-select" onchange="app.changeLang(this.value)">
+          <option value="en">🇬🇧 English</option>
+          <option value="yo">🇳🇬 Yoruba</option>
+          <option value="ha">🇳🇬 Hausa</option>
+          <option value="ig">🇳🇬 Igbo</option>
+          <option value="pg">🇳🇬 Pidgin</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Screen 2: Onboarding Carousel -->
+    <div id="onboarding-screen" class="onboarding-container hidden">
+      <div class="onboarding-slide" id="slide-0">
+        <div class="onboarding-illustration">
+          <div class="circle-bg"></div>
+          <div class="emoji-art">🤖📱</div>
+        </div>
+        <h2 class="onboarding-title" data-i18n="onboarding.slide1_title">Ask Cropora</h2>
+        <p class="onboarding-desc" data-i18n="onboarding.slide1_desc">Receive personalized growing advice from our specialized agronomy AI</p>
+      </div>
+
+      <div class="onboarding-slide hidden" id="slide-1">
+        <div class="onboarding-illustration">
+          <div class="circle-bg"></div>
+          <div class="emoji-art">📸🍃</div>
+        </div>
+        <h2 class="onboarding-title" data-i18n="onboarding.slide2_title">Take a Photo</h2>
+        <p class="onboarding-desc" data-i18n="onboarding.slide2_desc">Receive instant identifications and treatment suggestions</p>
+      </div>
+
+      <div class="onboarding-slide hidden" id="slide-2">
+        <div class="onboarding-illustration">
+          <div class="circle-bg"></div>
+          <div class="emoji-art">🔔⏰</div>
+        </div>
+        <h2 class="onboarding-title" data-i18n="onboarding.slide3_title">Get Reminders</h2>
+        <p class="onboarding-desc" data-i18n="onboarding.slide3_desc">Get timely reminders for watering, fertilizing, and other essential plant care tasks</p>
+      </div>
+
+      <div class="onboarding-slide hidden" id="slide-3">
+        <div class="onboarding-illustration">
+          <div class="circle-bg"></div>
+          <div class="emoji-art">⚠️🌾</div>
+        </div>
+        <h2 class="onboarding-title" data-i18n="onboarding.slide4_title">Predict Problems</h2>
+        <p class="onboarding-desc" data-i18n="onboarding.slide4_desc">Receive alerts and apply preventative measures before crops are affected</p>
+      </div>
+
+      <div class="carousel-dots" id="carousel-dots">
+        <div class="dot active" onclick="app.goToSlide(0)"></div>
+        <div class="dot" onclick="app.goToSlide(1)"></div>
+        <div class="dot" onclick="app.goToSlide(2)"></div>
+        <div class="dot" onclick="app.goToSlide(3)"></div>
+      </div>
+
+      <div class="onboarding-actions">
+        <button class="btn btn-primary btn-block" id="onboarding-btn" onclick="app.nextSlide()">
+          <span>NEXT</span>
+          <span>→</span>
+        </button>
+        <a href="#" class="skip-link" onclick="app.showRegistration()">Skip</a>
+      </div>
+    </div>
+
+    <!-- Screen 3: Registration -->
+    <div id="registration-screen" class="hidden" style="min-height: 100vh; padding: 24px; max-width: 480px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 32px; padding-top: 40px;">
+        <div style="font-size: 3rem; margin-bottom: 16px;">👨‍🌾</div>
+        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 8px;">Create Your Account</h2>
+        <p style="color: var(--text-secondary); font-size: 0.875rem;">Join thousands of Nigerian farmers using AI</p>
+      </div>
+
+      <form id="reg-form" onsubmit="app.handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" name="name" placeholder="e.g. Musa Abdullahi" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" name="phone" placeholder="+234 80X XXX XXXX" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">State</label>
+          <select class="form-select" name="state" required onchange="app.updateLGAs(this.value)">
+            <option value="">Select State</option>
+            <option value="Abia">Abia</option>
+            <option value="Adamawa">Adamawa</option>
+            <option value="Akwa Ibom">Akwa Ibom</option>
+            <option value="Anambra">Anambra</option>
+            <option value="Bauchi">Bauchi</option>
+            <option value="Bayelsa">Bayelsa</option>
+            <option value="Benue">Benue</option>
+            <option value="Borno">Borno</option>
+            <option value="Cross River">Cross River</option>
+            <option value="Delta">Delta</option>
+            <option value="Ebonyi">Ebonyi</option>
+            <option value="Edo">Edo</option>
+            <option value="Ekiti">Ekiti</option>
+            <option value="Enugu">Enugu</option>
+            <option value="Gombe">Gombe</option>
+            <option value="Imo">Imo</option>
+            <option value="Jigawa">Jigawa</option>
+            <option value="Kaduna">Kaduna</option>
+            <option value="Kano">Kano</option>
+            <option value="Katsina">Katsina</option>
+            <option value="Kebbi">Kebbi</option>
+            <option value="Kogi">Kogi</option>
+            <option value="Kwara">Kwara</option>
+            <option value="Lagos">Lagos</option>
+            <option value="Nasarawa">Nasarawa</option>
+            <option value="Niger">Niger</option>
+            <option value="Ogun">Ogun</option>
+            <option value="Ondo">Ondo</option>
+            <option value="Osun">Osun</option>
+            <option value="Oyo">Oyo</option>
+            <option value="Plateau">Plateau</option>
+            <option value="Rivers">Rivers</option>
+            <option value="Sokoto">Sokoto</option>
+            <option value="Taraba">Taraba</option>
+            <option value="Yobe">Yobe</option>
+            <option value="Zamfara">Zamfara</option>
+            <option value="FCT">FCT (Abuja)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">LGA</label>
+          <select class="form-select" name="lga" required id="lga-select">
+            <option value="">Select LGA first</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preferred Language</label>
+          <select class="form-select" name="language" required>
+            <option value="en">English</option>
+            <option value="yo">Yoruba</option>
+            <option value="ha">Hausa</option>
+            <option value="ig">Igbo</option>
+            <option value="pg">Pidgin</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Farm Size (hectares)</label>
+          <input type="number" step="0.1" class="form-input" name="farm_size" placeholder="e.g. 2.5">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Soil Type (optional)</label>
+          <select class="form-select" name="soil_type">
+            <option value="">Don't know</option>
+            <option value="sandy">Sandy Soil</option>
+            <option value="clay">Clay Soil</option>
+            <option value="loamy">Loamy Soil</option>
+            <option value="laterite">Laterite Soil</option>
+            <option value="alluvial">Alluvial Soil</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 8px;">
+          <span>CREATE ACCOUNT</span>
+        </button>
+
+        <div style="text-align: center; margin-top: 16px;">
+          <a href="#" onclick="app.showWelcome()" style="color: var(--text-secondary); text-decoration: none; font-size: 0.875rem;">← Back to welcome</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/lang.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
