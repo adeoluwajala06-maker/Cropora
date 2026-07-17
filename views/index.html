@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#121212">
-  <title>Cropora - AI Crop Advisory</title>
+  <meta name="theme-color" content="#4CAF50">
+  <title>Seedorra - AI Crop Advisory</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="manifest" href="/manifest.json">
 </head>
@@ -13,22 +13,30 @@
     <!-- Screen 1: Welcome -->
     <div id="welcome-screen" class="welcome-screen">
       <div class="welcome-content">
-        <div class="welcome-satellite">🛰️</div>
-        <h1 class="welcome-title" data-i18n="hero.title">Welcome to Cropora</h1>
-        <p class="welcome-subtitle" data-i18n="hero.subtitle">Your AI-powered agronomy assistant</p>
+        <div class="welcome-logo">
+          <img src="/uploads/logo.png" class="logo-img" alt="Seedorra" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" style="display:none;">
+          <span style="display:block;">🌿 Seedorra</span>
+        </div>
+        <p class="welcome-subtitle" data-i18n="hero.subtitle" style="color: var(--text-secondary); margin-bottom: 32px;">Your AI-powered agronomy assistant</p>
+
         <div class="welcome-actions">
-          <button class="btn btn-primary btn-block" onclick="app.showOnboarding()">
-            <span>GET STARTED</span>
+          <button class="btn btn-dark btn-block" onclick="app.showOnboarding()">
+            <span data-i18n="btn.get_started">Let's Start!</span>
             <span>→</span>
           </button>
-          <div style="margin-top: 16px; text-align: center;">
-            <span style="color: var(--text-secondary); font-size: 0.875rem;">Have an account?</span>
-            <a href="/dashboard" style="color: var(--accent-green); text-decoration: none; font-weight: 600;">Login</a>
+
+          <div class="welcome-divider">
+            <span>Or</span>
           </div>
+
+          <button class="btn btn-social btn-block" onclick="app.showLoginModal()">
+            <span data-i18n="btn.login">Log In</span>
+          </button>
+
+          <button class="btn btn-outline btn-block" onclick="app.showRegisterModal()">
+            <span data-i18n="btn.register">Register</span>
+          </button>
         </div>
-      </div>
-      <div class="welcome-illustration" style="font-size: 4rem;">
-        🌱📱🍅
       </div>
 
       <div style="position: absolute; top: 20px; right: 20px;">
@@ -42,57 +50,31 @@
       </div>
     </div>
 
-    <!-- Screen 2: Onboarding Carousel -->
+    <!-- Screen 2: Onboarding -->
     <div id="onboarding-screen" class="onboarding-container hidden">
-      <div class="onboarding-slide" id="slide-0">
-        <div class="onboarding-illustration">
-          <div class="circle-bg"></div>
-          <div class="emoji-art">🤖📱</div>
+      <div class="onboarding-top-bar">
+        <button class="onboarding-back" id="onboarding-back" onclick="app.prevSlide()" style="visibility: hidden;">←</button>
+        <a href="#" class="onboarding-skip" onclick="app.skipOnboarding()" data-i18n="btn.skip">Skip</a>
+      </div>
+
+      <div class="onboarding-progress">
+        <div class="onboarding-progress-bar" id="onboarding-progress" style="width: 25%;"></div>
+      </div>
+
+      <div class="onboarding-image-area">
+        <img id="onboarding-img" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800" alt="Farming">
+      </div>
+
+      <div class="onboarding-content">
+        <h2 class="onboarding-title" id="onboarding-title" data-i18n="onboarding.slide0_title">Ask Seedorra</h2>
+        <p class="onboarding-desc" id="onboarding-desc" data-i18n="onboarding.slide0_desc">Receive personalized growing advice from our specialized agronomy AI</p>
+
+        <div class="onboarding-actions">
+          <button class="btn btn-dark btn-block" id="onboarding-btn" onclick="app.nextSlide()">
+            <span>NEXT</span>
+            <span>→</span>
+          </button>
         </div>
-        <h2 class="onboarding-title" data-i18n="onboarding.slide1_title">Ask Cropora</h2>
-        <p class="onboarding-desc" data-i18n="onboarding.slide1_desc">Receive personalized growing advice from our specialized agronomy AI</p>
-      </div>
-
-      <div class="onboarding-slide hidden" id="slide-1">
-        <div class="onboarding-illustration">
-          <div class="circle-bg"></div>
-          <div class="emoji-art">📸🍃</div>
-        </div>
-        <h2 class="onboarding-title" data-i18n="onboarding.slide2_title">Take a Photo</h2>
-        <p class="onboarding-desc" data-i18n="onboarding.slide2_desc">Receive instant identifications and treatment suggestions</p>
-      </div>
-
-      <div class="onboarding-slide hidden" id="slide-2">
-        <div class="onboarding-illustration">
-          <div class="circle-bg"></div>
-          <div class="emoji-art">🔔⏰</div>
-        </div>
-        <h2 class="onboarding-title" data-i18n="onboarding.slide3_title">Get Reminders</h2>
-        <p class="onboarding-desc" data-i18n="onboarding.slide3_desc">Get timely reminders for watering, fertilizing, and other essential plant care tasks</p>
-      </div>
-
-      <div class="onboarding-slide hidden" id="slide-3">
-        <div class="onboarding-illustration">
-          <div class="circle-bg"></div>
-          <div class="emoji-art">⚠️🌾</div>
-        </div>
-        <h2 class="onboarding-title" data-i18n="onboarding.slide4_title">Predict Problems</h2>
-        <p class="onboarding-desc" data-i18n="onboarding.slide4_desc">Receive alerts and apply preventative measures before crops are affected</p>
-      </div>
-
-      <div class="carousel-dots" id="carousel-dots">
-        <div class="dot active" onclick="app.goToSlide(0)"></div>
-        <div class="dot" onclick="app.goToSlide(1)"></div>
-        <div class="dot" onclick="app.goToSlide(2)"></div>
-        <div class="dot" onclick="app.goToSlide(3)"></div>
-      </div>
-
-      <div class="onboarding-actions">
-        <button class="btn btn-primary btn-block" id="onboarding-btn" onclick="app.nextSlide()">
-          <span>NEXT</span>
-          <span>→</span>
-        </button>
-        <a href="#" class="skip-link" onclick="app.showRegistration()">Skip</a>
       </div>
     </div>
 
@@ -106,13 +88,18 @@
 
       <form id="reg-form" onsubmit="app.handleRegister(event)">
         <div class="form-group">
-          <label class="form-label">Full Name</label>
+          <label class="form-label" data-i18n="auth.name">Full Name</label>
           <input type="text" class="form-input" name="name" placeholder="e.g. Musa Abdullahi" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Phone Number</label>
+          <label class="form-label" data-i18n="auth.phone">Phone Number</label>
           <input type="tel" class="form-input" name="phone" placeholder="+234 80X XXX XXXX" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.password">Password</label>
+          <input type="password" class="form-input" name="password" placeholder="Create a password" required>
         </div>
 
         <div class="form-group">
@@ -178,6 +165,15 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label">Notification Channel</label>
+          <select class="form-select" name="notification_channel">
+            <option value="sms">SMS</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="both">Both SMS & WhatsApp</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label class="form-label">Farm Size (hectares)</label>
           <input type="number" step="0.1" class="form-input" name="farm_size" placeholder="e.g. 2.5">
         </div>
@@ -194,14 +190,79 @@
           </select>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 8px;">
+        <button type="submit" class="btn btn-dark btn-block" style="margin-top: 8px;">
           <span>CREATE ACCOUNT</span>
         </button>
 
         <div style="text-align: center; margin-top: 16px;">
-          <a href="#" onclick="app.showWelcome()" style="color: var(--text-secondary); text-decoration: none; font-size: 0.875rem;">← Back to welcome</a>
+          <a href="#" onclick="app.showWelcome(); return false;" style="color: var(--text-secondary); text-decoration: none; font-size: 0.875rem;">← Back to welcome</a>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="auth-modal-overlay hidden" id="login-modal">
+    <div class="auth-modal">
+      <div class="auth-modal-header">
+        <h3 class="auth-modal-title" data-i18n="btn.login">Log In</h3>
+        <button class="auth-modal-close" onclick="app.closeAuthModal()">×</button>
+      </div>
+
+      <div class="auth-error hidden" id="login-error"></div>
+
+      <form onsubmit="app.handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.phone">Phone Number</label>
+          <input type="tel" class="form-input" name="phone" placeholder="+234 80X XXX XXXX" required data-i18n-placeholder="auth.phone">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.password">Password</label>
+          <input type="password" class="form-input" name="password" placeholder="Enter your password" required data-i18n-placeholder="auth.password">
+        </div>
+        <div style="text-align: right; margin-bottom: 16px;">
+          <a href="#" style="color: var(--text-secondary); font-size: 0.875rem; text-decoration: none;" data-i18n="auth.forgot_password">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-dark btn-block" data-i18n="btn.login">Log In</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 16px; font-size: 0.875rem;">
+        <span style="color: var(--text-secondary);" data-i18n="auth.no_account">Don't have an account?</span>
+        <a href="#" onclick="app.switchToRegister(); return false;" style="color: var(--accent-primary); font-weight: 600; text-decoration: none;">Register</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="auth-modal-overlay hidden" id="register-modal">
+    <div class="auth-modal">
+      <div class="auth-modal-header">
+        <h3 class="auth-modal-title" data-i18n="btn.register">Register</h3>
+        <button class="auth-modal-close" onclick="app.closeAuthModal()">×</button>
+      </div>
+
+      <div class="auth-success hidden" id="register-success"></div>
+
+      <form onsubmit="app.handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.name">Full Name</label>
+          <input type="text" class="form-input" name="name" placeholder="Enter your Name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.phone">Phone Number</label>
+          <input type="tel" class="form-input" name="phone" placeholder="+234 80X XXX XXXX" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="auth.password">Password</label>
+          <input type="password" class="form-input" name="password" placeholder="Create a password" required>
+        </div>
+        <button type="submit" class="btn btn-dark btn-block" data-i18n="btn.register">Register</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 16px; font-size: 0.875rem;">
+        <span style="color: var(--text-secondary);" data-i18n="auth.has_account">Have an account?</span>
+        <a href="#" onclick="app.switchToLogin(); return false;" style="color: var(--accent-primary); font-weight: 600; text-decoration: none;">Log In</a>
+      </div>
     </div>
   </div>
 

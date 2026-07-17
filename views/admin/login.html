@@ -1,88 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cropora Admin - Login</title>
+  <title>Seedorra Admin Login</title>
   <link rel="stylesheet" href="/css/style.css">
-  <style>
-    .login-container {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .login-card {
-      background: var(--bg-secondary);
-      border-radius: var(--border-radius);
-      padding: 40px;
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
-    }
-    .login-logo {
-      font-size: 3rem;
-      margin-bottom: 8px;
-    }
-    .login-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .login-subtitle {
-      color: var(--text-secondary);
-      font-size: 0.875rem;
-      margin-bottom: 32px;
-    }
-  </style>
 </head>
-<body>
-  <div class="login-container">
-    <div class="login-card">
-      <div class="login-logo">🌿</div>
-      <h1 class="login-title">Cropora Admin</h1>
-      <p class="login-subtitle">Content Management System</p>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+  <div style="width:100%;max-width:400px;padding:24px;">
+    <div style="text-align:center;margin-bottom:32px;">
+      <div style="font-size:3rem;margin-bottom:16px;">🌿</div>
+      <h1 style="font-size:1.5rem;font-weight:700;">Seedorra Admin</h1>
+      <p style="color:var(--text-secondary);font-size:0.875rem;">Sign in to manage your platform</p>
+    </div>
 
-      <form id="login-form" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <input type="text" class="form-input" name="username" placeholder="Username" required>
-        </div>
-        <div class="form-group">
-          <input type="password" class="form-input" name="password" placeholder="Password" required>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
-      </form>
-
-      <div id="login-error" style="color: var(--accent-red); margin-top: 16px; font-size: 0.875rem; display: none;">
-        Invalid username or password
+    <form id="login-form" onsubmit="handleAdminLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-input" name="username" placeholder="admin" required>
       </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" name="password" placeholder="••••••••" required>
+      </div>
+      <div class="auth-error hidden" id="login-error" style="margin-bottom:16px;"></div>
+      <button type="submit" class="btn btn-dark btn-block">Sign In</button>
+    </form>
+
+    <div style="text-align:center;margin-top:24px;">
+      <a href="/" style="color:var(--text-secondary);text-decoration:none;font-size:0.875rem;">← Back to Seedorra App</a>
     </div>
   </div>
 
   <script>
-    async function handleLogin(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
-      const form = e.target;
-      const data = {
-        username: form.username.value,
-        password: form.password.value
-      };
-
+      const data = Object.fromEntries(new FormData(e.target));
+      const errorEl = document.getElementById('login-error');
       try {
         const res = await fetch('/api/admin/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
-
         if (res.ok) {
           window.location.href = '/admin';
         } else {
-          document.getElementById('login-error').style.display = 'block';
+          errorEl.textContent = 'Invalid username or password';
+          errorEl.classList.remove('hidden');
         }
       } catch (err) {
-        document.getElementById('login-error').style.display = 'block';
+        errorEl.textContent = 'Login failed. Please try again.';
+        errorEl.classList.remove('hidden');
       }
     }
   </script>

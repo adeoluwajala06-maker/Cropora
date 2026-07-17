@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#121212">
-  <title>Cropora - Dashboard</title>
+  <meta name="theme-color" content="#4CAF50">
+  <title>Seedorra - Dashboard</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -13,9 +13,10 @@
     <nav class="top-nav">
       <div class="logo">
         <div class="logo-icon">🌿</div>
-        <span>Cropora</span>
+        <span>Seedorra</span>
       </div>
       <div class="nav-actions">
+        <button class="theme-toggle" onclick="app.toggleTheme()" title="Toggle theme">🌓</button>
         <select class="lang-selector" id="lang-select" onchange="app.changeLang(this.value)">
           <option value="en">🇬🇧 EN</option>
           <option value="yo">🇳🇬 YO</option>
@@ -32,33 +33,39 @@
       <div class="sidebar-logo">
         <div class="logo">
           <div class="logo-icon">🌿</div>
-          <span>Cropora</span>
+          <span>Seedorra</span>
         </div>
       </div>
       <ul class="sidebar-nav">
-        <li><a href="#" class="sidebar-nav-item active" onclick="app.showSection('home')">
-          <span class="sidebar-nav-icon">🏠</span> Home
+        <li><a href="#" class="sidebar-nav-item active" onclick="app.showSection('home'); return false;">
+          <span class="sidebar-nav-icon">🏠</span> <span data-i18n="nav.home">Home</span>
         </a></li>
-        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('diagnose')">
-          <span class="sidebar-nav-icon">📷</span> Diagnose
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('diagnose'); return false;">
+          <span class="sidebar-nav-icon">📷</span> <span data-i18n="nav.diagnose">Diagnose</span>
         </a></li>
-        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('recommend')">
-          <span class="sidebar-nav-icon">🤖</span> AI Recommend
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('recommend'); return false;">
+          <span class="sidebar-nav-icon">🤖</span> <span data-i18n="nav.consult">AI Recommend</span>
         </a></li>
-        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('calendar')">
-          <span class="sidebar-nav-icon">📅</span> Calendar
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('calendar'); return false;">
+          <span class="sidebar-nav-icon">📅</span> <span data-i18n="nav.calendar">Calendar</span>
         </a></li>
-        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('weather')">
-          <span class="sidebar-nav-icon">🌤️</span> Weather
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('weather'); return false;">
+          <span class="sidebar-nav-icon">🌤️</span> <span data-i18n="nav.weather">Weather</span>
         </a></li>
-        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('soil')">
-          <span class="sidebar-nav-icon">🌍</span> Soil Health
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('soil'); return false;">
+          <span class="sidebar-nav-icon">🌍</span> <span data-i18n="nav.soil">Soil Health</span>
         </a></li>
-        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('yield')">
-          <span class="sidebar-nav-icon">📊</span> Yield Est.
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('yield'); return false;">
+          <span class="sidebar-nav-icon">📊</span> <span data-i18n="nav.yield">Yield Est.</span>
         </a></li>
-        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('sms')">
-          <span class="sidebar-nav-icon">📱</span> SMS/USSD
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('irrigation'); return false;">
+          <span class="sidebar-nav-icon">💧</span> Irrigation
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('rain'); return false;">
+          <span class="sidebar-nav-icon">🌧️</span> Rain Alert
+        </a></li>
+        <li><a href="#" class="sidebar-nav-item" onclick="app.showSection('history'); return false;">
+          <span class="sidebar-nav-icon">📜</span> <span data-i18n="nav.history">History</span>
         </a></li>
       </ul>
     </aside>
@@ -69,20 +76,27 @@
       <div id="section-home">
         <!-- Weather Widget -->
         <div class="weather-widget" id="weather-widget">
-          <div class="weather-main">
-            <div>
-              <div class="weather-location" id="weather-location">📍 Abuja, Nigeria</div>
-              <div class="weather-condition" id="weather-condition">Partly Cloudy</div>
+          <div class="weather-widget-bg" id="weather-bg" style="background-image: url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=800');"></div>
+          <div class="weather-widget-content">
+            <div class="weather-main">
+              <div>
+                <div class="weather-location" id="weather-location">📍 Abuja, Nigeria</div>
+                <div class="weather-condition" id="weather-condition">Partly Cloudy</div>
+              </div>
+              <div class="weather-temp" id="weather-temp">28°</div>
             </div>
-            <div class="weather-temp" id="weather-temp">28°</div>
-          </div>
-          <div class="weather-forecast" id="weather-forecast">
-            <!-- Populated by JS -->
+            <div class="weather-forecast" id="weather-forecast"></div>
           </div>
         </div>
 
         <!-- Alerts -->
         <div id="alerts-container"></div>
+
+        <!-- News Carousel -->
+        <h3 class="section-title" data-i18n="dashboard.news_title">Farm News</h3>
+        <div class="news-carousel" id="news-carousel">
+          <!-- Populated by JS -->
+        </div>
 
         <!-- Feature Cards -->
         <div class="dashboard-grid">
@@ -97,50 +111,59 @@
           <div class="feature-card" onclick="app.showSection('recommend')">
             <div class="card-icon blue">🤖</div>
             <div class="feature-card-content">
-              <div class="feature-card-title">AI Crop Advisor</div>
-              <div class="feature-card-desc">Get personalized crop recommendations for your farm</div>
+              <div class="feature-card-title" data-i18n="dashboard.ai_advisor_title">AI Crop Advisor</div>
+              <div class="feature-card-desc" data-i18n="dashboard.ai_advisor_desc">Get personalized crop recommendations for your farm</div>
             </div>
           </div>
 
           <div class="feature-card" onclick="app.showSection('calendar')">
             <div class="card-icon yellow">📅</div>
             <div class="feature-card-content">
-              <div class="feature-card-title">Planting Calendar</div>
-              <div class="feature-card-desc">Know the best time to plant each crop in your region</div>
+              <div class="feature-card-title" data-i18n="dashboard.calendar_title">Planting Calendar</div>
+              <div class="feature-card-desc" data-i18n="dashboard.calendar_desc">Know the best time to plant each crop in your region</div>
             </div>
           </div>
 
           <div class="feature-card" onclick="app.showSection('weather')">
             <div class="card-icon blue">🌤️</div>
             <div class="feature-card-content">
-              <div class="feature-card-title">Weather Alerts</div>
-              <div class="feature-card-desc">Get early warnings for rainfall, dry spells & extremes</div>
+              <div class="feature-card-title" data-i18n="dashboard.weather_title">Weather Alerts</div>
+              <div class="feature-card-desc" data-i18n="dashboard.weather_desc">Get early warnings for rainfall, dry spells & extremes</div>
             </div>
           </div>
 
           <div class="feature-card" onclick="app.showSection('soil')">
             <div class="card-icon green">🌍</div>
             <div class="feature-card-content">
-              <div class="feature-card-title">Soil Health</div>
-              <div class="feature-card-desc">Affordable soil improvement tips for better yields</div>
+              <div class="feature-card-title" data-i18n="dashboard.soil_title">Soil Health</div>
+              <div class="feature-card-desc" data-i18n="dashboard.soil_desc">Affordable soil improvement tips for better yields</div>
             </div>
           </div>
 
           <div class="feature-card" onclick="app.showSection('yield')">
             <div class="card-icon yellow">📊</div>
             <div class="feature-card-content">
-              <div class="feature-card-title">Yield Estimator</div>
-              <div class="feature-card-desc">Predict your harvest based on farm data</div>
+              <div class="feature-card-title" data-i18n="dashboard.yield_title">Yield Estimator</div>
+              <div class="feature-card-desc" data-i18n="dashboard.yield_desc">Predict your harvest based on farm data</div>
             </div>
           </div>
         </div>
 
-        <!-- No Crops / Add Crops -->
-        <div class="card" style="text-align: center; padding: 32px;">
-          <div style="font-size: 3rem; margin-bottom: 16px;">🌱</div>
-          <h3 style="margin-bottom: 8px;" data-i18n="dashboard.no_plants_title">No Crops Yet</h3>
-          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 24px;" data-i18n="dashboard.no_plants_desc">Add crops to activate alerts, forecasts, reminders, and more</p>
-          <button class="btn btn-primary" onclick="app.showAddCropModal()">+ Add Your First Crop</button>
+        <!-- User Crops -->
+        <h3 class="section-title">My Crops</h3>
+        <div id="user-crops-list">
+          <div class="card" style="text-align: center; padding: 32px;">
+            <div style="font-size: 3rem; margin-bottom: 16px;">🌱</div>
+            <h3 style="margin-bottom: 8px;" data-i18n="dashboard.no_plants_title">No Crops Yet</h3>
+            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 24px;" data-i18n="dashboard.no_plants_desc">Add crops to activate alerts, forecasts, reminders, and more</p>
+            <button class="btn btn-primary" onclick="app.showAddCropModal()">+ Add Your First Crop</button>
+          </div>
+        </div>
+
+        <!-- Live Prices -->
+        <h3 class="section-title" data-i18n="dashboard.prices_title">Live Market Prices</h3>
+        <div class="card" id="prices-section">
+          <p style="color: var(--text-secondary); text-align: center; padding: 24px;" data-i18n="prices.empty">No price data available.</p>
         </div>
 
         <!-- Chat Starters -->
@@ -148,7 +171,7 @@
         <div class="chat-starters">
           <div class="chat-starter-card" onclick="app.askAI('What grows best in my area?')">
             <div class="chat-starter-icon">🌡️</div>
-            <div class="chat-starter-text">Check what grows best here</div>
+            <div class="chat-starter-text">Check what grows here</div>
           </div>
           <div class="chat-starter-card" onclick="app.askAI('When should I plant maize?')">
             <div class="chat-starter-icon">📅</div>
@@ -167,15 +190,32 @@
 
       <!-- DIAGNOSE SECTION -->
       <div id="section-diagnose" class="hidden">
-        <div style="text-align: center; padding: 40px 0;">
-          <div style="font-size: 4rem; margin-bottom: 16px;">📷</div>
-          <h2 style="margin-bottom: 8px;">Crop Health Diagnosis</h2>
-          <p style="color: var(--text-secondary); margin-bottom: 24px;">Take a photo of your crop to identify diseases and get treatment advice</p>
-          <div class="upload-zone" onclick="document.getElementById('diagnose-file').click()">
-            <div class="upload-zone-icon">📤</div>
-            <div style="font-weight: 600; margin-bottom: 4px;">Tap to upload photo</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">JPG, PNG up to 10MB</div>
+        <h2 style="margin-bottom: 16px;" data-i18n="diagnosis.title">Crop Health Diagnosis</h2>
+        <div style="text-align: center; padding: 20px 0;">
+          <p style="color: var(--text-secondary); margin-bottom: 24px;" data-i18n="diagnosis.upload">Take a photo of your crop to identify diseases and get treatment advice</p>
+
+          <!-- Camera Preview -->
+          <div class="diagnosis-camera" id="camera-preview" style="display: none;">
+            <video id="camera-video" autoplay playsinline></video>
+            <canvas id="camera-canvas" style="display: none;"></canvas>
+            <div class="diagnosis-camera-controls">
+              <button class="camera-btn" onclick="app.capturePhoto()"></button>
+              <button class="btn btn-sm btn-outline" onclick="app.stopCamera()" style="color: white; border-color: white;">Cancel</button>
+            </div>
           </div>
+
+          <!-- Upload Zone -->
+          <div id="camera-placeholder">
+            <div class="upload-zone" onclick="document.getElementById('diagnose-file').click()">
+              <div class="upload-zone-icon">📤</div>
+              <div style="font-weight: 600; margin-bottom: 4px;" data-i18n="diagnosis.upload">Tap to upload photo</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">JPG, PNG up to 10MB</div>
+            </div>
+            <button class="btn btn-outline btn-block" style="margin-top: 12px;" onclick="app.activateCamera()" data-i18n="diagnosis.camera">
+              📷 Use Camera
+            </button>
+          </div>
+
           <input type="file" id="diagnose-file" class="hidden" accept="image/*" onchange="app.handleDiagnosePhoto(this)">
         </div>
         <div id="diagnose-result"></div>
@@ -256,45 +296,96 @@
         <div id="yield-result"></div>
       </div>
 
-      <!-- SMS SECTION -->
-      <div id="section-sms" class="hidden">
-        <h2 style="margin-bottom: 16px;">📱 Feature Phone Access</h2>
-        <div class="card" style="margin-bottom: 16px;">
-          <p style="color: var(--text-secondary); margin-bottom: 16px;">No smartphone? Access Cropora via SMS or USSD:</p>
-          <div style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
-            <div style="font-weight: 600; margin-bottom: 4px;">📲 USSD Code</div>
-            <div style="font-size: 1.25rem; color: var(--accent-green); font-weight: 700;">*347*CROPORA#</div>
+      <!-- IRRIGATION SECTION -->
+      <div id="section-irrigation" class="hidden">
+        <h2 style="margin-bottom: 16px;">💧 Irrigation Guide</h2>
+        <div class="card">
+          <div class="feature-card" style="margin-bottom: 16px; border: none;">
+            <div class="card-icon blue">💧</div>
+            <div class="feature-card-content">
+              <div class="feature-card-title">Smart Irrigation Schedule</div>
+              <div class="feature-card-desc">Based on your crops and weather forecast</div>
+            </div>
           </div>
-          <div style="background: var(--bg-tertiary); padding: 16px; border-radius: 8px;">
-            <div style="font-weight: 600; margin-bottom: 4px;">💬 SMS Shortcode</div>
-            <div style="font-size: 1.25rem; color: var(--accent-green); font-weight: 700;">Text "HELP" to 24467</div>
+          <div style="color: var(--text-secondary); line-height: 1.8;">
+            <p><strong>🌾 Maize:</strong> Water every 3-4 days. Increase during flowering stage.</p>
+            <p><strong>🍚 Rice:</strong> Maintain 2-5cm water level in field. Critical during tillering.</p>
+            <p><strong>🥔 Cassava:</strong> Drought tolerant. Water only during first 3 months.</p>
+            <p><strong>🍅 Tomato:</strong> Water daily. Avoid wetting leaves to prevent disease.</p>
+            <p style="margin-top: 16px; padding: 12px; background: var(--bg-tertiary); border-radius: 8px;">
+              <strong>💡 Tip:</strong> Early morning (6-8 AM) is the best time to irrigate. This reduces evaporation and allows plants to absorb water before the heat of the day.
+            </p>
           </div>
         </div>
-        <a href="/sms" class="btn btn-outline btn-block" style="text-align: center;">Try SMS Simulator →</a>
+      </div>
+
+      <!-- RAIN ALERT SECTION -->
+      <div id="section-rain" class="hidden">
+        <h2 style="margin-bottom: 16px;">🌧️ Rain Alerts</h2>
+        <div class="card">
+          <div class="alert-banner warning" style="margin-bottom: 16px;">
+            <div class="alert-icon">🌧️</div>
+            <div class="alert-content">
+              <div class="alert-title">Heavy Rain Expected</div>
+              <div class="alert-text">Tomorrow: 80% chance of thunderstorms. Avoid fertilizer application.</div>
+            </div>
+          </div>
+          <div style="color: var(--text-secondary); line-height: 1.8;">
+            <h4 style="margin-bottom: 12px; color: var(--text-primary);">Rain Preparedness Checklist</h4>
+            <p>✅ Clear drainage channels around your farm</p>
+            <p>✅ Secure any loose farming tools and equipment</p>
+            <p>✅ Harvest any mature crops that could be damaged</p>
+            <p>✅ Cover stored seeds and fertilizers</p>
+            <p>✅ Check greenhouse structures if applicable</p>
+            <p style="margin-top: 16px; padding: 12px; background: var(--bg-tertiary); border-radius: 8px;">
+              <strong>🌾 Post-Rain Action:</strong> After heavy rain, inspect crops for waterlogging. If water stands for more than 24 hours, create drainage paths to prevent root rot.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY SECTION -->
+      <div id="section-history" class="hidden">
+        <h2 style="margin-bottom: 16px;">📜 History & Records</h2>
+        <div id="history-content">
+          <p style="color: var(--text-secondary); text-align: center; padding: 40px;" data-i18n="history.empty">No history yet. Start using the AI tools to see your records here.</p>
+        </div>
       </div>
     </main>
 
     <!-- Bottom Navigation (Mobile) -->
     <nav class="bottom-nav" id="bottom-nav">
-      <a href="#" class="bottom-nav-item active" onclick="app.showSection('home')">
-        <span class="bottom-nav-icon">💬</span>
-        <span>Chat</span>
+      <a href="#" class="bottom-nav-item active" onclick="app.showSection('home'); return false;">
+        <span class="bottom-nav-icon">🏠</span>
+        <span data-i18n="nav.home">Home</span>
       </a>
-      <a href="#" class="bottom-nav-item" onclick="app.showSection('calendar')">
-        <span class="bottom-nav-icon">📅</span>
-        <span>Reminders</span>
-      </a>
-      <a href="#" class="bottom-nav-item" onclick="app.showSection('diagnose')">
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('diagnose'); return false;">
         <span class="bottom-nav-icon">📷</span>
-        <span>Diagnose</span>
+        <span data-i18n="nav.diagnose">Diagnose</span>
       </a>
-      <a href="#" class="bottom-nav-item" onclick="app.showSection('recommend')">
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('recommend'); return false;">
         <span class="bottom-nav-icon">🤖</span>
-        <span>Consult</span>
+        <span data-i18n="nav.consult">Consult</span>
       </a>
-      <a href="#" class="bottom-nav-item" onclick="app.showSection('weather')">
-        <span class="bottom-nav-icon">🔔</span>
-        <span>Notifs</span>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('calendar'); return false;">
+        <span class="bottom-nav-icon">📅</span>
+        <span data-i18n="nav.calendar">Calendar</span>
+      </a>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('weather'); return false;">
+        <span class="bottom-nav-icon">🌤️</span>
+        <span data-i18n="nav.weather">Weather</span>
+      </a>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('soil'); return false;">
+        <span class="bottom-nav-icon">🌍</span>
+        <span data-i18n="nav.soil">Soil</span>
+      </a>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('yield'); return false;">
+        <span class="bottom-nav-icon">📊</span>
+        <span data-i18n="nav.yield">Yield</span>
+      </a>
+      <a href="#" class="bottom-nav-item" onclick="app.showSection('history'); return false;">
+        <span class="bottom-nav-icon">📜</span>
+        <span data-i18n="nav.history">History</span>
       </a>
     </nav>
   </div>

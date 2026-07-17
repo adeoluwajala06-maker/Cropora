@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cropora - SMS/USSD Interface</title>
+  <title>Seedorra - SMS/USSD Interface</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <div class="sms-interface">
     <div class="sms-screen">
-      <div class="sms-header">📱 Cropora USSD Simulator</div>
-      <div id="sms-display" class="sms-message">Welcome to Cropora
+      <div class="sms-header">📱 Seedorra USSD Simulator</div>
+      <div id="sms-display" class="sms-message">Welcome to Seedorra
 1. Get Crop Advice
 2. Weather Alert
 3. Planting Calendar
@@ -22,20 +22,17 @@
     </div>
     <div style="text-align: center; margin-top: 16px; color: var(--text-secondary); font-size: 0.75rem;">
       This simulates the USSD experience for farmers with feature phones.<br>
-      Real USSD: Dial *347*CROPORA# on your mobile phone.
+      Real USSD: Dial *347*SEEDORRA# on your mobile phone.
     </div>
     <div style="text-align: center; margin-top: 24px;">
-      <a href="/dashboard" class="btn btn-outline btn-sm">← Back to App</a>
+      <a href="/admin" class="btn btn-outline btn-sm">← Back to Admin</a>
     </div>
   </div>
 
   <script>
-    let ussdSession = { step: 'menu', history: [] };
-
     async function sendUSSD() {
       const input = document.getElementById('sms-input').value.trim();
       const display = document.getElementById('sms-display');
-
       try {
         const res = await fetch('/api/ussd', {
           method: 'POST',
@@ -49,7 +46,6 @@
         display.textContent = 'Error: Service unavailable. Please try again.';
       }
     }
-
     document.getElementById('sms-input').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') sendUSSD();
     });
